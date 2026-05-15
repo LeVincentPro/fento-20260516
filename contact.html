@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Fento to discuss custom product sourcing, creator commerce, and ecommerce-ready product launch operations.">
+  <title>Contact Us | Fento</title>
+  <link rel="icon" href="assets/logo/fento-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page page-contact">
+  <header class="site-header" data-header>
+    <a class="brand-mark interactive-lift" href="index.html" aria-label="Fento home">
+      <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+    </a>
+    <button class="nav-toggle interactive-lift" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="features.html">Features</a>
+      <a href="product.html">Products</a>
+      <button class="nav-modal-link" type="button" data-community-modal>Community</button>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" href="contact.html">Start for free</a>
+    </nav>
+  </header>
+
+  <main class="overflow-shell">
+    <section class="contact-hero">
+      <div class="section-inner contact-layout">
+        <div class="contact-copy reveal-on-scroll">
+          <p class="eyebrow">Start the product conversation</p>
+          <h1>Wipe the glass to reveal the form.</h1>
+          <p>Tell Fento what you want to launch, who it is for, and what kind of product infrastructure you need around it.</p>
+        </div>
+        <div class="frost-experience reveal-on-scroll" data-frost-experience>
+          <form class="contact-form" data-contact-form>
+            <div class="form-grid">
+              <label>Name
+                <input type="text" name="name" required autocomplete="name">
+              </label>
+              <label>Email
+                <input type="email" name="email" required autocomplete="email">
+              </label>
+              <label>Company
+                <input type="text" name="company" autocomplete="organization">
+              </label>
+              <label>Website
+                <input type="url" name="website" placeholder="https://" autocomplete="url">
+              </label>
+              <label>Phone Number optional
+                <input type="tel" name="phone" autocomplete="tel">
+              </label>
+              <label>Products Interested In
+                <select name="interest" required>
+                  <option value="">Choose a starting point</option>
+                  <option>Apparel and merch</option>
+                  <option>Accessories and lifestyle goods</option>
+                  <option>Packaging and gift sets</option>
+                  <option>POD-style product support</option>
+                  <option>Custom product exploration</option>
+                </select>
+              </label>
+            </div>
+            <fieldset class="interest-tags">
+              <legend>Helpful product signals</legend>
+              <label><input type="checkbox" name="signals" value="creator-merch"> Creator merch</label>
+              <label><input type="checkbox" name="signals" value="shopify"> Shopify store</label>
+              <label><input type="checkbox" name="signals" value="new-drop"> New drop</label>
+              <label><input type="checkbox" name="signals" value="category-expansion"> Category expansion</label>
+            </fieldset>
+            <label>Message optional
+              <textarea name="message" rows="5" placeholder="Share your audience, timeline, product idea, or current store needs."></textarea>
+            </label>
+            <button class="button button-primary interactive-lift" type="submit">Submit Request</button>
+            <p class="form-success" data-form-success hidden>Thank you. The Fento team will review your request and contact you soon.</p>
+          </form>
+          <canvas class="frost-canvas" data-frost-canvas aria-hidden="true"></canvas>
+          <div class="frost-instruction" data-frost-instruction>Wipe the glass to reveal the form.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div class="footer-brand-block">
+        <a class="footer-brand interactive-lift" href="index.html">
+          <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+        </a>
+        <p>Proudly built in New York.</p>
+      </div>
+      <div class="footer-contact">
+        <p>Need help?</p>
+        <a href="mailto:info@fentolabs.com">info@fentolabs.com</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <p>Links</p>
+        <a href="features.html">Features</a>
+        <a href="product.html">Products</a>
+        <button class="footer-modal-link" type="button" data-community-modal>Community</button>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Start for free</a>
+      </nav>
+    </div>
+    <div class="section-inner footer-bottom">
+      <p class="copyright">© 2026 Fento LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

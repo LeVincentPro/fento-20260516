@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2160, height=2160" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 2160px;
+        height: 2160px;
+        overflow: hidden;
+        background: #040508;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 2160px;
+        height: 2160px;
+        overflow: hidden;
+        color: #f7f4ff;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.26), transparent 34%),
+          radial-gradient(circle at 82% 78%, rgba(167, 139, 250, 0.13), transparent 30%),
+          linear-gradient(145deg, #06070a 0%, #040508 50%, #090811 100%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        background-size: 96px 96px;
+        mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 84%);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      .scene {
+        width: 100%;
+        height: 100%;
+        padding: 142px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .workspace {
+        position: relative;
+        z-index: 2;
+        width: 1876px;
+        height: 1548px;
+        padding: 52px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 58px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.092), rgba(255, 255, 255, 0.034)),
+          rgba(10, 12, 18, 0.88);
+        box-shadow:
+          0 82px 180px rgba(0, 0, 0, 0.56),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(28px);
+      }
+
+      .workspace::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.105), transparent 28%),
+          radial-gradient(circle at 72% 0%, rgba(167, 139, 250, 0.2), transparent 35%);
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 3;
+        height: 134px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .brand-title {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .brand-title img {
+        width: 170px;
+        height: auto;
+        opacity: 0.74;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.36));
+      }
+
+      h1 {
+        font-size: 64px;
+        line-height: 0.96;
+        letter-spacing: 0;
+        font-weight: 640;
+      }
+
+      .subtitle {
+        margin-top: 14px;
+        color: #a7a3b7;
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-top: 8px;
+      }
+
+      .tool-pill {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 34px;
+        background: rgba(167, 139, 250, 0.075);
+        color: #eee9ff;
+        font-size: 21px;
+        white-space: nowrap;
+      }
+
+      .builder {
+        position: relative;
+        z-index: 3;
+        height: calc(100% - 134px);
+        display: grid;
+        grid-template-columns: 336px 1fr 438px;
+        gap: 34px;
+      }
+
+      .layers,
+      .preview,
+      .packaging {
+        min-width: 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 38px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.032)),
+          rgba(8, 10, 16, 0.88);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .layers {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .section-label {
+        color: #a7a3b7;
+        font-size: 18px;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .layer-card {
+        position: relative;
+        min-height: 118px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        align-items: center;
+        gap: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.055);
+      }
+
+      .layer-card.active {
+        border-color: rgba(167, 139, 250, 0.68);
+        box-shadow: 0 0 36px rgba(124, 58, 237, 0.18);
+      }
+
+      .layer-icon {
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .layer-icon img {
+        width: 44px;
+        height: auto;
+      }
+
+      .layer-copy strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 23px;
+        line-height: 1;
+        font-weight: 610;
+        letter-spacing: 0;
+      }
+
+      .layer-copy span {
+        display: block;
+        color: #a7a3b7;
+        font-size: 17px;
+        line-height: 1.15;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: auto;
+      }
+
+      .swatch {
+        height: 62px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .swatch:nth-child(1) {
+        background: #f5edd8;
+      }
+
+      .swatch:nth-child(2) {
+        background: #191b22;
+      }
+
+      .swatch:nth-child(3) {
+        background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      }
+
+      .preview {
+        position: relative;
+        padding: 34px;
+        overflow: hidden;
+      }
+
+      .preview-head,
+      .pack-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 26px;
+      }
+
+      .preview-head h2,
+      .pack-head h2 {
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: 0;
+        font-weight: 620;
+      }
+
+      .status {
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 18px;
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 23px;
+        background: rgba(167, 139, 250, 0.12);
+        color: #dcd2ff;
+        font-size: 18px;
+        opacity: 0;
+      }
+
+      .product-stage {
+        position: relative;
+        height: calc(100% - 72px);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 32px;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.18), transparent 48%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.028));
+      }
+
+      .shirt {
+        position: absolute;
+        width: 630px;
+        height: 690px;
+        object-fit: contain;
+        filter: drop-shadow(0 42px 48px rgba(0, 0, 0, 0.42));
+      }
+
+      .blank-shirt {
+        opacity: 1;
+      }
+
+      .branded-shirt {
+        opacity: 0;
+      }
+
+      .placed-logo {
+        position: absolute;
+        top: 416px;
+        left: 438px;
+        width: 94px;
+        height: auto;
+        opacity: 0;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+      }
+
+      .scan-line {
+        position: absolute;
+        top: 200px;
+        bottom: 190px;
+        left: 50%;
+        width: 3px;
+        opacity: 0;
+        border-radius: 999px;
+        background: linear-gradient(180deg, transparent, rgba(167, 139, 250, 0.88), transparent);
+        box-shadow: 0 0 34px rgba(167, 139, 250, 0.64);
+      }
+
+      .packaging {
+        position: relative;
+        padding: 30px;
+        overflow: hidden;
+      }
+
+      .pack-card {
+        height: calc(100% - 80px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        border-radius: 30px;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.16), transparent 52%),
+          rgba(255, 255, 255, 0.052);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .pack-card img {
+        width: 100%;
+        height: 470px;
+        object-fit: contain;
+        filter: drop-shadow(0 40px 48px rgba(0, 0, 0, 0.38));
+      }
+
+      .pack-note {
+        width: calc(100% - 52px);
+        margin: 0 auto;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #a7a3b7;
+        font-size: 18px;
+        line-height: 1.25;
+        text-align: center;
+      }
+
+      .logo-fly {
+        position: absolute;
+        z-index: 8;
+        width: 122px;
+        height: auto;
+        opacity: 0;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
+      }
+
+      .placement-ring {
+        position: absolute;
+        z-index: 7;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 2px solid rgba(167, 139, 250, 0.76);
+        box-shadow: 0 0 40px rgba(124, 58, 237, 0.28);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .final-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 64px;
+        z-index: 6;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+      }
+
+      .final-line span {
+        padding: 20px 34px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(4, 5, 8, 0.58);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+        color: #f8f4ff;
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: 0;
+        backdrop-filter: blur(18px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="7.4"
+      data-width="2160"
+      data-height="2160"
+    >
+      <div class="grain" data-layout-ignore></div>
+      <div
+        id="customize-ui"
+        class="clip"
+        data-start="0"
+        data-duration="7.4"
+        data-track-index="1"
+      >
+        <div class="scene">
+          <main class="workspace">
+            <header class="topbar">
+              <div class="brand-title">
+                <img src="assets/logo/fento-logo.png" alt="Fento" />
+                <div>
+                  <h1>Customize Product</h1>
+                  <p class="subtitle">White-label layers, ready to launch.</p>
+                </div>
+              </div>
+              <div class="toolbar">
+                <div class="tool-pill">Builder</div>
+                <div class="tool-pill">Brand kit</div>
+              </div>
+            </header>
+
+            <section class="builder" data-layout-allow-overflow>
+              <aside class="layers">
+                <div class="section-label">Layers</div>
+                <div class="layer-card active">
+                  <div class="layer-icon">
+                    <img src="assets/logo/fento-logo.png" alt="Fento logo layer" />
+                  </div>
+                  <div class="layer-copy">
+                    <strong>Add Logo</strong>
+                    <span>Small chest placement</span>
+                  </div>
+                </div>
+                <div class="layer-card finish-layer">
+                  <div class="layer-icon">✓</div>
+                  <div class="layer-copy">
+                    <strong>Apply Brand</strong>
+                    <span>Product preview</span>
+                  </div>
+                </div>
+                <div class="section-label">Palette</div>
+                <div class="swatches">
+                  <div class="swatch"></div>
+                  <div class="swatch"></div>
+                  <div class="swatch"></div>
+                </div>
+              </aside>
+
+              <section class="preview">
+                <div class="preview-head">
+                  <h2>Product preview</h2>
+                  <div class="status">Branding applied</div>
+                </div>
+                <div class="product-stage">
+                  <img
+                    class="shirt blank-shirt"
+                    src="assets/images/features/video-assets/customize/custom-blank-tshirt.png"
+                    alt="Blank T-shirt"
+                  />
+                  <img
+                    class="shirt branded-shirt"
+                    src="assets/images/features/video-assets/customize/custom-branded-tshirt.png"
+                    alt="Branded T-shirt"
+                  />
+                  <img class="placed-logo" src="assets/logo/fento-logo.png" alt="Placed Fento logo" />
+                  <div class="scan-line"></div>
+                </div>
+              </section>
+
+              <aside class="packaging">
+                <div class="pack-head">
+                  <h2>Packaging preview</h2>
+                </div>
+                <div class="pack-card">
+                  <img
+                    src="assets/images/features/video-assets/customize/custom-packaging-box.png"
+                    alt="Branded packaging box"
+                  />
+                  <div class="pack-note">Brand-ready set</div>
+                </div>
+              </aside>
+            </section>
+          </main>
+        </div>
+        <img class="logo-fly" src="assets/logo/fento-logo.png" alt="Fento logo motion layer" data-layout-allow-overflow />
+        <div class="placement-ring" data-layout-ignore></div>
+        <div class="final-line"><span>Turn blanks into branded products.</span></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", overwrite: "auto" } });
+
+      gsap.set(".packaging", { opacity: 0, x: 80, scale: 0.975 });
+      gsap.set(".logo-fly", { x: 316, y: 758, scale: 0.78, opacity: 0 });
+      gsap.set(".placement-ring", { x: 1018, y: 872, xPercent: -50, yPercent: -50, scale: 0.62, opacity: 0 });
+      gsap.set(".finish-layer", { opacity: 0.48 });
+      gsap.set(".branded-shirt", { scale: 1.012 });
+      gsap.set(".scan-line", { x: -300 });
+
+      tl.from(".workspace", { opacity: 0, y: 54, scale: 0.965, duration: 0.72 }, 0.08);
+      tl.from(".brand-title img", { opacity: 0, x: -22, duration: 0.42 }, 0.34);
+      tl.from("h1, .subtitle", { opacity: 0, y: 20, duration: 0.45, stagger: 0.08 }, 0.38);
+      tl.from(".toolbar", { opacity: 0, y: 18, duration: 0.42 }, 0.52);
+      tl.from(".layers", { opacity: 0, x: -48, duration: 0.56 }, 0.66);
+      tl.from(".preview", { opacity: 0, y: 34, duration: 0.6 }, 0.74);
+      tl.from(".blank-shirt", { opacity: 0, y: 36, scale: 0.965, duration: 0.66 }, 0.98);
+      tl.from(".layer-card, .swatches", { opacity: 0, y: 22, duration: 0.42, stagger: 0.08 }, 1.08);
+
+      tl.to(".logo-fly", { opacity: 1, duration: 0.24 }, 2.05);
+      tl.to(".logo-fly", { x: 974, y: 824, scale: 0.46, duration: 0.82, ease: "power3.inOut" }, 2.12);
+      tl.fromTo(".placement-ring", {
+        x: 1018,
+        y: 872,
+        xPercent: -50,
+        yPercent: -50,
+        scale: 0.62,
+        opacity: 0,
+      }, {
+        opacity: 0.78,
+        scale: 1,
+        duration: 0.26,
+        ease: "power2.out",
+      }, 2.76);
+      tl.to(".placement-ring", { opacity: 0, scale: 1.38, duration: 0.42, ease: "power2.out" }, 3.06);
+      tl.to(".placed-logo", { opacity: 0.7, scale: 1, duration: 0.22 }, 2.86);
+      tl.to(".logo-fly", { opacity: 0, duration: 0.18 }, 2.96);
+
+      tl.to(".scan-line", { opacity: 1, duration: 0.14 }, 3.18);
+      tl.to(".scan-line", { x: 300, duration: 0.66, ease: "power2.inOut" }, 3.22);
+      tl.to(".blank-shirt", { opacity: 0, scale: 0.992, duration: 0.54, ease: "power2.inOut" }, 3.34);
+      tl.to(".placed-logo", { opacity: 0, duration: 0.18 }, 3.36);
+      tl.to(".branded-shirt", { opacity: 1, scale: 1, duration: 0.62, ease: "power2.inOut" }, 3.34);
+      tl.to(".scan-line", { opacity: 0, duration: 0.18 }, 3.9);
+      tl.to(".status", { opacity: 1, y: 0, duration: 0.3 }, 3.92);
+      tl.to(".finish-layer", { opacity: 1, duration: 0.28 }, 3.98);
+
+      tl.to(".packaging", { opacity: 1, x: 0, scale: 1, duration: 0.74, ease: "power3.out" }, 4.55);
+      tl.from(".pack-card img", { opacity: 0, y: 36, scale: 0.94, duration: 0.62 }, 4.78);
+      tl.from(".pack-note", { opacity: 0, y: 18, duration: 0.34 }, 5.18);
+      tl.to(".preview", { scale: 1.006, duration: 0.9, ease: "power1.inOut" }, 5.2);
+      tl.to(".final-line", { opacity: 1, y: -8, duration: 0.54 }, 5.86);
+      tl.to(".workspace", { scale: 1.004, duration: 1.15, ease: "power1.inOut" }, 6.06);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

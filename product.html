@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse Fento product categories for custom product launches, creator merch, and ecommerce-ready operations.">
+  <title>Product | Fento</title>
+  <link rel="icon" href="assets/logo/fento-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page page-product">
+  <header class="site-header" data-header>
+    <a class="brand-mark interactive-lift" href="index.html" aria-label="Fento home">
+      <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+    </a>
+    <button class="nav-toggle interactive-lift" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="features.html">Features</a>
+      <a href="product.html">Products</a>
+      <button class="nav-modal-link" type="button" data-community-modal>Community</button>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" href="contact.html">Start for free</a>
+    </nav>
+  </header>
+
+  <main class="overflow-shell">
+    <section class="product-hero-v2" aria-labelledby="product-hero-title">
+      <div class="section-inner product-hero-layout">
+        <div class="product-hero-copy reveal-on-scroll">
+          <h1 id="product-hero-title"><span>5,000+ products.</span><span>Ready to brand and sell.</span></h1>
+          <p class="product-hero-lede">Choose from a curated catalog of market-ready products and launch without inventory, sourcing, or fulfillment headaches.</p>
+          <p class="product-hero-support">Made-to-order. MOQ 1. Global fulfillment handled by Fento.</p>
+          <div class="hero-actions product-hero-actions">
+            <a class="button button-primary interactive-lift" href="#product-discovery">Explore Catalog</a>
+            <a class="button button-soft interactive-lift" href="#custom-sourcing">Request a Product</a>
+          </div>
+        </div>
+        <div class="product-hero-collage reveal-on-scroll" aria-label="Product categories preview">
+          <article class="hero-product-tile hero-product-tile-large" style="--accent:#938efd;--float-rotate:-3deg">
+            <span>Apparel</span>
+            <div class="product-object apparel" aria-hidden="true"></div>
+            <strong>Ready-to-brand staples</strong>
+          </article>
+          <article class="hero-product-tile hero-product-tile-small hero-product-tile-a" style="--accent:#9fc6bb;--float-rotate:4deg">
+            <span>Accessories</span>
+            <div class="product-object flat" aria-hidden="true"></div>
+          </article>
+          <article class="hero-product-tile hero-product-tile-small hero-product-tile-b" style="--accent:#d9b8a6;--float-rotate:-6deg">
+            <span>Beauty</span>
+            <div class="product-object round" aria-hidden="true"></div>
+          </article>
+          <article class="hero-product-tile hero-product-tile-wide" style="--accent:#c7b39a;--float-rotate:2deg">
+            <span>Home goods</span>
+            <div class="product-object box" aria-hidden="true"></div>
+            <strong>Launch without stock risk</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-category-section" aria-labelledby="category-title">
+      <div class="section-inner">
+        <div class="section-heading reveal-on-scroll">
+          <h2 id="category-title">Explore by category</h2>
+          <p>From everyday essentials to fast-moving trends—find products your audience actually wants.</p>
+        </div>
+        <div class="category-entry-grid" data-category-cards>
+          <button class="category-entry-card category-entry-large reveal-on-scroll" type="button" data-category-group="fashion">
+            <span class="category-visual" style="--accent:#938efd"><span class="product-object apparel" aria-hidden="true"></span></span>
+            <span class="category-copy">
+              <strong>Fashion &amp; Apparel</strong>
+            </span>
+          </button>
+          <button class="category-entry-card reveal-on-scroll" type="button" data-category-group="accessories">
+            <span class="category-visual" style="--accent:#9fc6bb"><span class="product-object flat" aria-hidden="true"></span></span>
+            <span class="category-copy">
+              <strong>Lifestyle &amp; Accessories</strong>
+            </span>
+          </button>
+          <button class="category-entry-card reveal-on-scroll" type="button" data-category-group="beauty">
+            <span class="category-visual" style="--accent:#d9b8a6"><span class="product-object round" aria-hidden="true"></span></span>
+            <span class="category-copy">
+              <strong>Beauty &amp; Personal Care</strong>
+            </span>
+          </button>
+          <button class="category-entry-card reveal-on-scroll" type="button" data-category-group="home">
+            <span class="category-visual" style="--accent:#c7b39a"><span class="product-object box" aria-hidden="true"></span></span>
+            <span class="category-copy">
+              <strong>Home &amp; Everyday Goods</strong>
+            </span>
+          </button>
+          <button class="category-entry-card category-entry-wide reveal-on-scroll" type="button" data-category-group="trending">
+            <span class="category-visual" style="--accent:#b7a9ff"><span class="product-object headwear" aria-hidden="true"></span></span>
+            <span class="category-copy">
+              <strong>Trending Products</strong>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-grid-section product-discovery-section" id="product-discovery" aria-label="Product discovery">
+      <div class="section-inner">
+        <div class="product-discovery-header reveal-on-scroll">
+          <div class="product-search-panel">
+            <label for="product-search">Search products</label>
+            <div class="search-shell">
+              <input id="product-search" type="search" placeholder="Search by product, category, or opportunity" data-product-search>
+            </div>
+            <div class="filter-row" data-product-filters aria-label="Product category filters"></div>
+          </div>
+        </div>
+        <!-- Future product image paths are reserved in script.js, such as assets/products/short-sleeve-tshirt.png. -->
+        <div class="products-grid product-discovery-rows" data-products-grid></div>
+        <p class="empty-state" data-empty-products hidden>No matching products yet. Try a broader category or product name.</p>
+      </div>
+    </section>
+
+    <section class="product-value-section" aria-labelledby="product-value-title">
+      <div class="section-inner product-value-layout">
+        <div class="product-value-copy reveal-on-scroll">
+          <h2 id="product-value-title">Products designed to sell</h2>
+          <p>Fento’s catalog is curated and continuously refined based on real market demand. Instead of guessing what might work, you can launch products that already have proven consumer appeal—while benefiting from strong unit economics and reliable fulfillment.</p>
+        </div>
+        <div class="value-card-stack reveal-on-scroll" aria-hidden="true">
+          <article class="value-mini-card" style="--accent:#938efd"><div class="product-object apparel"></div><span>Apparel drop</span></article>
+          <article class="value-mini-card" style="--accent:#9fc6bb"><div class="product-object flat"></div><span>Accessory bundle</span></article>
+          <article class="value-mini-card" style="--accent:#c7b39a"><div class="product-object box"></div><span>Gift-ready packaging</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="custom-sourcing-section" id="custom-sourcing" aria-labelledby="custom-sourcing-title">
+      <div class="section-inner">
+        <div class="custom-sourcing-panel reveal-on-scroll">
+          <div>
+            <h2 id="custom-sourcing-title"><span>Can’t find what you’re looking for?</span> <span>We’ll source it.</span></h2>
+            <p>If you need a specific product, custom packaging, or a unique variation, Fento can help you develop or source it through our global production network. From idea to production, we make custom products accessible without the usual complexity.</p>
+            <a class="button button-primary interactive-lift" href="contact.html">Submit a Product Request</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-steps-section" aria-labelledby="product-steps-title">
+      <div class="section-inner">
+        <div class="section-heading compact-heading reveal-on-scroll">
+          <h2 id="product-steps-title"><span>From product selection</span><span>to customer delivery</span></h2>
+        </div>
+        <div class="product-step-grid">
+          <article class="product-step reveal-on-scroll">
+            <span>01</span>
+            <h3>Choose products</h3>
+          </article>
+          <article class="product-step reveal-on-scroll">
+            <span>02</span>
+            <h3>Customize and list</h3>
+          </article>
+          <article class="product-step reveal-on-scroll">
+            <span>03</span>
+            <h3>Fento handles production and shipping</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-final-cta" aria-labelledby="product-final-title">
+      <div class="section-inner">
+        <div class="product-final-panel reveal-on-scroll">
+          <h2 id="product-final-title">Start selling without the complexity</h2>
+          <p>Choose your products, connect your store, and let Fento handle the rest—from production to delivery.</p>
+          <div class="hero-actions">
+            <a class="button button-primary interactive-lift" href="contact.html">Get Started</a>
+            <a class="button button-soft interactive-lift" href="#product-discovery">Explore All Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="product-modal" data-product-modal aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close interactive-lift" type="button" aria-label="Close product preview" data-modal-close>Close</button>
+      <div class="modal-visual-shell" data-modal-tilt>
+        <div class="modal-visual" data-modal-visual></div>
+      </div>
+      <div class="modal-content">
+        <p class="eyebrow" data-modal-category>Product category</p>
+        <h2 id="modal-title" data-modal-title>Product</h2>
+        <p data-modal-description>Preview a larger product direction and move your cursor over the visual to simulate a soft 3D rotation.</p>
+        <div class="modal-options">
+          <div>
+            <span>Colors</span>
+            <div class="modal-swatches" data-modal-colors></div>
+          </div>
+          <div>
+            <span>Sizes</span>
+            <div class="modal-sizes" data-modal-sizes></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div class="footer-brand-block">
+        <a class="footer-brand interactive-lift" href="index.html">
+          <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+        </a>
+        <p>Proudly built in New York.</p>
+      </div>
+      <div class="footer-contact">
+        <p>Need help?</p>
+        <a href="mailto:info@fentolabs.com">info@fentolabs.com</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <p>Links</p>
+        <a href="features.html">Features</a>
+        <a href="product.html">Products</a>
+        <button class="footer-modal-link" type="button" data-community-modal>Community</button>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Start for free</a>
+      </nav>
+    </div>
+    <div class="section-inner footer-bottom">
+      <p class="copyright">© 2026 Fento LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

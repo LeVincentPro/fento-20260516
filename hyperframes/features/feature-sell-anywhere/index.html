@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2160, height=2160" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 2160px;
+        height: 2160px;
+        overflow: hidden;
+        background: #040508;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 2160px;
+        height: 2160px;
+        overflow: hidden;
+        color: #f7f4ff;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.27), transparent 33%),
+          radial-gradient(circle at 82% 84%, rgba(167, 139, 250, 0.15), transparent 31%),
+          linear-gradient(145deg, #06070a 0%, #040508 48%, #090811 100%);
+      }
+
+      .mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0.2;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        background-size: 96px 96px;
+        mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 84%);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      .scene {
+        width: 100%;
+        height: 100%;
+        padding: 138px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .workspace {
+        position: relative;
+        z-index: 2;
+        width: 1884px;
+        height: 1580px;
+        padding: 52px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 58px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.092), rgba(255, 255, 255, 0.034)),
+          rgba(10, 12, 18, 0.88);
+        box-shadow:
+          0 82px 180px rgba(0, 0, 0, 0.56),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(28px);
+      }
+
+      .workspace::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.105), transparent 28%),
+          radial-gradient(circle at 72% 0%, rgba(167, 139, 250, 0.2), transparent 35%);
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 4;
+        height: 132px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .brand-title {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .brand-title img {
+        width: 170px;
+        height: auto;
+        opacity: 0.74;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.36));
+      }
+
+      h1 {
+        font-size: 64px;
+        line-height: 0.96;
+        letter-spacing: 0;
+        font-weight: 640;
+      }
+
+      .subtitle {
+        margin-top: 14px;
+        color: #a7a3b7;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .pill {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 34px;
+        background: rgba(167, 139, 250, 0.075);
+        color: #eee9ff;
+        font-size: 21px;
+        white-space: nowrap;
+      }
+
+      .commerce-map {
+        position: relative;
+        z-index: 3;
+        height: calc(100% - 132px);
+      }
+
+      .product-card {
+        position: absolute;
+        left: 560px;
+        top: 66px;
+        width: 658px;
+        height: 742px;
+        padding: 30px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 40px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.086), rgba(255, 255, 255, 0.035)),
+          rgba(8, 10, 16, 0.9);
+        box-shadow:
+          0 48px 110px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .product-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .mini-logo {
+        width: 134px;
+        height: auto;
+        opacity: 0.7;
+      }
+
+      .live-chip {
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 19px;
+        background: rgba(184, 242, 208, 0.1);
+        border: 1px solid rgba(184, 242, 208, 0.18);
+        color: #c8f6dc;
+        font-size: 17px;
+      }
+
+      .product-stage {
+        height: 466px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 30px;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.18), transparent 50%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.028));
+      }
+
+      .product-stage img {
+        width: 414px;
+        height: 448px;
+        object-fit: contain;
+        filter: drop-shadow(0 42px 48px rgba(0, 0, 0, 0.4));
+      }
+
+      .product-copy {
+        margin-top: 24px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .product-copy strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 32px;
+        line-height: 1;
+        font-weight: 620;
+      }
+
+      .product-copy span {
+        display: block;
+        color: #a7a3b7;
+        font-size: 20px;
+      }
+
+      .price {
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #eee9ff;
+        font-size: 21px;
+      }
+
+      .channels {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .channel-card {
+        position: absolute;
+        width: 344px;
+        height: 252px;
+        padding: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.105);
+        border-radius: 28px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.078), rgba(255, 255, 255, 0.032)),
+          rgba(9, 11, 18, 0.92);
+        box-shadow: 0 34px 78px rgba(0, 0, 0, 0.32);
+      }
+
+      .channel-card h2 {
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 620;
+        margin-bottom: 14px;
+      }
+
+      .channel-card p {
+        color: #a7a3b7;
+        font-size: 17px;
+        line-height: 1.2;
+      }
+
+      .storefront {
+        left: 42px;
+        top: 128px;
+      }
+
+      .social {
+        right: 42px;
+        top: 118px;
+      }
+
+      .marketplace {
+        left: 98px;
+        top: 520px;
+      }
+
+      .checkout {
+        right: 92px;
+        top: 518px;
+      }
+
+      .preview-row {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .thumb,
+      .social-image,
+      .tile-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .thumb {
+        width: 92px;
+        height: 104px;
+      }
+
+      .thumb img,
+      .social-image img,
+      .tile-image img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+      }
+
+      .price-bar {
+        height: 18px;
+        width: 118px;
+        margin-top: 16px;
+        border-radius: 999px;
+        background: rgba(167, 139, 250, 0.32);
+      }
+
+      .buy-bar {
+        height: 34px;
+        width: 150px;
+        margin-top: 14px;
+        border-radius: 17px;
+        background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      }
+
+      .social-frame {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 14px;
+      }
+
+      .social-image {
+        width: 112px;
+        height: 112px;
+      }
+
+      .social-lines span,
+      .market-lines span {
+        display: block;
+        height: 14px;
+        margin-bottom: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .social-lines span:nth-child(1) {
+        width: 142px;
+      }
+
+      .social-lines span:nth-child(2) {
+        width: 112px;
+      }
+
+      .social-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .market-grid {
+        display: grid;
+        grid-template-columns: 114px 1fr;
+        gap: 15px;
+      }
+
+      .tile-image {
+        width: 114px;
+        height: 124px;
+      }
+
+      .rating {
+        display: flex;
+        gap: 6px;
+        margin-top: 18px;
+      }
+
+      .rating i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: rgba(167, 139, 250, 0.75);
+      }
+
+      .confirm-box {
+        margin-top: 8px;
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(167, 139, 250, 0.08);
+        border: 1px solid rgba(167, 139, 250, 0.18);
+      }
+
+      .confirm-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: #d9d3ef;
+        font-size: 18px;
+        margin-top: 12px;
+      }
+
+      .checkmark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a78bfa, #7c3aed);
+        box-shadow: 0 16px 30px rgba(124, 58, 237, 0.34);
+        font-size: 22px;
+      }
+
+      .order-card {
+        position: absolute;
+        right: 104px;
+        top: 582px;
+        z-index: 7;
+        width: 404px;
+        min-height: 150px;
+        padding: 22px;
+        border-radius: 28px;
+        border: 1px solid rgba(167, 139, 250, 0.28);
+        background:
+          linear-gradient(180deg, rgba(167, 139, 250, 0.13), rgba(255, 255, 255, 0.035)),
+          rgba(9, 10, 17, 0.94);
+        box-shadow: 0 38px 92px rgba(0, 0, 0, 0.36);
+        opacity: 0;
+      }
+
+      .order-card .status {
+        display: inline-flex;
+        align-items: center;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 18px;
+        background: rgba(167, 139, 250, 0.13);
+        color: #dcd2ff;
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+
+      .order-card strong {
+        display: block;
+        font-size: 26px;
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+
+      .order-card span {
+        color: #a7a3b7;
+        font-size: 18px;
+      }
+
+      .tracker {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 58px;
+        height: 248px;
+        padding: 34px 38px;
+        border-radius: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.105);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.032)),
+          rgba(8, 10, 16, 0.9);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+        opacity: 0;
+      }
+
+      .tracker-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 34px;
+      }
+
+      .tracker-head h2 {
+        font-size: 34px;
+        line-height: 1;
+        font-weight: 620;
+      }
+
+      .tracker-head span {
+        color: #a7a3b7;
+        font-size: 19px;
+      }
+
+      .steps {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .rail {
+        position: absolute;
+        left: 78px;
+        right: 78px;
+        top: 33px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .rail-fill {
+        position: absolute;
+        left: 78px;
+        top: 33px;
+        width: 0;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #a78bfa, #7c3aed);
+        box-shadow: 0 0 26px rgba(124, 58, 237, 0.45);
+      }
+
+      .step {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .step-dot {
+        width: 66px;
+        height: 66px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: transparent;
+        font-size: 26px;
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+      }
+
+      .step-label {
+        color: #a7a3b7;
+        font-size: 20px;
+        line-height: 1.1;
+      }
+
+      .step.done .step-dot {
+        color: white;
+        background: linear-gradient(135deg, #a78bfa, #7c3aed);
+        border-color: rgba(167, 139, 250, 0.7);
+        box-shadow: 0 0 34px rgba(124, 58, 237, 0.32);
+      }
+
+      .step.done .step-label {
+        color: #f7f4ff;
+      }
+
+      .connection-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .connection-layer svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .flow-path {
+        fill: none;
+        stroke: rgba(167, 139, 250, 0.36);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 12 16;
+        opacity: 0;
+      }
+
+      .flow-dot {
+        position: absolute;
+        z-index: 8;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #a78bfa;
+        box-shadow: 0 0 28px rgba(167, 139, 250, 0.78);
+        opacity: 0;
+      }
+
+      .final-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 44px;
+        z-index: 8;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+      }
+
+      .final-line span {
+        padding: 20px 34px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(4, 5, 8, 0.62);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+        color: #f8f4ff;
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: 0;
+        backdrop-filter: blur(18px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8.2"
+      data-width="2160"
+      data-height="2160"
+    >
+      <div class="mesh" data-layout-ignore></div>
+      <div
+        id="sell-ui"
+        class="clip"
+        data-start="0"
+        data-duration="8.2"
+        data-track-index="1"
+      >
+        <div class="scene">
+          <main class="workspace">
+            <header class="topbar">
+              <div class="brand-title">
+                <img src="assets/logo/fento-logo.png" alt="Fento" />
+                <div>
+                  <h1>Ready to Sell</h1>
+                  <p class="subtitle">Publish once. Fulfill everywhere.</p>
+                </div>
+              </div>
+              <div class="pill">Live channels</div>
+            </header>
+
+            <section class="commerce-map" data-layout-allow-overflow>
+              <div class="connection-layer" data-layout-ignore>
+                <svg viewBox="0 0 1780 1320" aria-hidden="true">
+                  <path class="flow-path path-store" d="M884 390 C700 328 528 270 248 258" />
+                  <path class="flow-path path-social" d="M960 378 C1128 306 1320 250 1524 248" />
+                  <path class="flow-path path-market" d="M846 574 C668 608 508 634 300 650" />
+                  <path class="flow-path path-checkout" d="M982 570 C1162 626 1338 650 1486 650" />
+                </svg>
+              </div>
+
+              <article class="product-card">
+                <div class="product-head">
+                  <img class="mini-logo" src="assets/logo/fento-logo.png" alt="Fento" />
+                  <div class="live-chip">Ready</div>
+                </div>
+                <div class="product-stage">
+                  <img src="assets/images/features/video-assets/sell-anywhere/sell-branded-product.png" alt="Branded T-Shirt" />
+                </div>
+                <div class="product-copy">
+                  <div>
+                    <strong>Branded T-Shirt</strong>
+                    <span>Ready for channels</span>
+                  </div>
+                  <div class="price">$38</div>
+                </div>
+              </article>
+
+              <div class="channels">
+                <article class="channel-card storefront">
+                  <h2>Storefront</h2>
+                  <div class="preview-row">
+                    <div class="thumb"><img src="assets/images/features/video-assets/sell-anywhere/sell-branded-product.png" alt="" /></div>
+                    <div>
+                      <p>Product page</p>
+                      <div class="price-bar"></div>
+                      <div class="buy-bar"></div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="channel-card social">
+                  <h2>Social Post</h2>
+                  <div class="social-frame">
+                    <div class="social-image"><img src="assets/images/features/video-assets/sell-anywhere/sell-branded-product.png" alt="" /></div>
+                    <div class="social-lines">
+                      <span></span>
+                      <span></span>
+                      <div class="social-actions">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="channel-card marketplace">
+                  <h2>Marketplace</h2>
+                  <div class="market-grid">
+                    <div class="tile-image"><img src="assets/images/features/video-assets/sell-anywhere/sell-branded-product.png" alt="" /></div>
+                    <div class="market-lines">
+                      <span style="width: 136px"></span>
+                      <span style="width: 104px"></span>
+                      <div class="rating"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="channel-card checkout">
+                  <h2>Checkout</h2>
+                  <div class="confirm-box">
+                    <div class="checkmark">✓</div>
+                    <div class="confirm-row"><span>Payment</span><strong>OK</strong></div>
+                    <div class="confirm-row"><span>Ship to</span><strong>US</strong></div>
+                  </div>
+                </article>
+              </div>
+
+              <article class="order-card">
+                <div class="status">New order received</div>
+                <strong>Order #1048</strong>
+                <span>Branded T-Shirt · 1 item</span>
+              </article>
+
+              <section class="tracker">
+                <div class="tracker-head">
+                  <h2>Fulfillment tracker</h2>
+                  <span>Automated handoff</span>
+                </div>
+                <div class="steps">
+                  <div class="rail"></div>
+                  <div class="rail-fill"></div>
+                  <div class="step step-1">
+                    <div class="step-dot">✓</div>
+                    <div class="step-label">Order received</div>
+                  </div>
+                  <div class="step step-2">
+                    <div class="step-dot">✓</div>
+                    <div class="step-label">Production</div>
+                  </div>
+                  <div class="step step-3">
+                    <div class="step-dot">✓</div>
+                    <div class="step-label">Packed</div>
+                  </div>
+                  <div class="step step-4">
+                    <div class="step-dot">✓</div>
+                    <div class="step-label">Shipped</div>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </main>
+        </div>
+        <div class="flow-dot dot-store" data-layout-ignore></div>
+        <div class="flow-dot dot-social" data-layout-ignore></div>
+        <div class="flow-dot dot-market" data-layout-ignore></div>
+        <div class="flow-dot dot-checkout" data-layout-ignore></div>
+        <div class="final-line"><span>Sell everywhere. Fento handles fulfillment.</span></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", overwrite: "auto" } });
+
+      gsap.set(".channel-card", { opacity: 0, scale: 0.94 });
+      gsap.set(".flow-path", { opacity: 0, strokeDashoffset: 120 });
+      gsap.set(".flow-dot", { opacity: 0, scale: 0.6 });
+      gsap.set(".order-card", { opacity: 0, x: 20, y: 0, scale: 0.94 });
+      gsap.set(".tracker", { opacity: 0, y: 56, scale: 0.975 });
+      gsap.set(".rail-fill", { width: 0 });
+      gsap.set(".step-dot", { color: "transparent" });
+
+      const flows = [
+        { card: ".storefront", path: ".path-store", dot: ".dot-store", start: { x: 1004, y: 560 }, end: { x: 300, y: 480 }, at: 2.0 },
+        { card: ".social", path: ".path-social", dot: ".dot-social", start: { x: 1060, y: 552 }, end: { x: 1608, y: 470 }, at: 2.2 },
+        { card: ".marketplace", path: ".path-market", dot: ".dot-market", start: { x: 982, y: 724 }, end: { x: 354, y: 888 }, at: 2.4 },
+        { card: ".checkout", path: ".path-checkout", dot: ".dot-checkout", start: { x: 1108, y: 722 }, end: { x: 1572, y: 884 }, at: 2.6 },
+      ];
+
+      tl.from(".workspace", { opacity: 0, y: 54, scale: 0.965, duration: 0.72 }, 0.08);
+      tl.from(".brand-title img", { opacity: 0, x: -22, duration: 0.42 }, 0.34);
+      tl.from("h1, .subtitle", { opacity: 0, y: 20, duration: 0.45, stagger: 0.08 }, 0.38);
+      tl.from(".pill", { opacity: 0, y: 18, duration: 0.42 }, 0.52);
+      tl.from(".product-card", { opacity: 0, y: 44, scale: 0.965, duration: 0.68 }, 0.74);
+      tl.from(".product-stage img", { opacity: 0, y: 26, scale: 0.965, duration: 0.58 }, 1.08);
+      tl.from(".product-copy", { opacity: 0, y: 20, duration: 0.44 }, 1.22);
+
+      flows.forEach((flow) => {
+        tl.to(flow.path, { opacity: 1, strokeDashoffset: 0, duration: 0.42 }, flow.at);
+        tl.set(flow.dot, { x: flow.start.x, y: flow.start.y }, flow.at);
+        tl.to(flow.dot, { opacity: 1, scale: 1, duration: 0.12 }, flow.at);
+        tl.to(flow.dot, { x: flow.end.x, y: flow.end.y, duration: 0.56, ease: "power2.inOut" }, flow.at + 0.05);
+        tl.to(flow.dot, { opacity: 0, scale: 0.55, duration: 0.18 }, flow.at + 0.56);
+        tl.to(flow.card, { opacity: 1, scale: 1, duration: 0.48 }, flow.at + 0.28);
+      });
+
+      tl.to(".checkout", {
+        borderColor: "rgba(167,139,250,0.54)",
+        boxShadow: "0 34px 78px rgba(0,0,0,0.32), 0 0 40px rgba(124,58,237,0.22)",
+        duration: 0.28,
+      }, 3.55);
+      tl.to(".order-card", { opacity: 1, x: 0, scale: 1, duration: 0.42 }, 3.82);
+      tl.to(".order-card", { y: 404, duration: 0.78, ease: "power3.inOut" }, 4.45);
+      tl.to(".tracker", { opacity: 1, y: 0, scale: 1, duration: 0.62 }, 4.78);
+
+      [".step-1", ".step-2", ".step-3", ".step-4"].forEach((step, index) => {
+        const t = 5.28 + index * 0.42;
+        tl.to(`${step} .step-dot`, {
+          color: "#ffffff",
+          background: "linear-gradient(135deg, #a78bfa, #7c3aed)",
+          borderColor: "rgba(167,139,250,0.7)",
+          boxShadow: "0 0 34px rgba(124,58,237,0.32)",
+          duration: 0.2,
+        }, t);
+        tl.to(`${step} .step-label`, { color: "#f7f4ff", duration: 0.2 }, t);
+        tl.fromTo(`${step} .step-dot`, { scale: 0.82 }, { scale: 1, duration: 0.28, ease: "back.out(1.45)" }, t + 0.02);
+        tl.to(".rail-fill", { width: `${index * 30 + 10}%`, duration: 0.34, ease: "power2.out" }, t + 0.02);
+      });
+      tl.to(".rail-fill", { width: "calc(100% - 156px)", duration: 0.38, ease: "power2.out" }, 6.55);
+      tl.to(".final-line", { opacity: 1, y: -8, duration: 0.54 }, 6.72);
+      tl.to(".workspace", { scale: 1.004, duration: 1.15, ease: "power1.inOut" }, 6.92);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

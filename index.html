@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fento helps brands and creators source, customize, and scale products from idea to delivery.">
+  <title>Fento | Custom Product Launch Infrastructure</title>
+  <link rel="icon" href="assets/logo/fento-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page page-home">
+  <header class="site-header" data-header>
+    <a class="brand-mark interactive-lift" href="index.html" aria-label="Fento home">
+      <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+    </a>
+    <button class="nav-toggle interactive-lift" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="features.html">Features</a>
+      <a href="product.html">Products</a>
+      <button class="nav-modal-link" type="button" data-community-modal>Community</button>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" href="contact.html">Start for free</a>
+    </nav>
+  </header>
+
+  <main class="overflow-shell">
+    <section class="home-hero full-screen-section" id="home-hero" data-hero-reveal>
+      <div class="hero-video-ready" aria-hidden="true">
+        <div class="hero-product-backdrop"></div>
+        <div class="hero-product-reveal"></div>
+        <div class="hero-dark-overlay"></div>
+        <div class="hero-ambient-glow"></div>
+      </div>
+      <div class="section-inner hero-inner reveal-on-scroll">
+        <p class="eyebrow">Trusted by thousands of creators and brands</p>
+        <h1><span>Launch custom products</span><span>risk-free</span></h1>
+        <p class="hero-copy"><span>Choose products, customize designs, and grow your brand</span><span>without the headaches of development and logistics.</span></p>
+        <div class="hero-actions">
+          <a class="button button-primary interactive-lift" href="contact.html">Start for free</a>
+          <a class="button button-primary interactive-lift" href="product.html">Explore Products</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" aria-labelledby="how-works-title" data-how-section>
+      <div class="section-inner how-inner">
+        <div class="how-copy reveal-on-scroll">
+          <h2 class="how-title" id="how-works-title">How it works</h2>
+          <div class="how-steps" role="list">
+            <article class="how-step" role="listitem" data-how-step="0">
+              <button class="how-step-header" type="button" aria-expanded="false">
+                <span class="how-step-title">Choose products and make them yours</span>
+                <span class="how-step-icon" aria-hidden="true"></span>
+              </button>
+              <div class="how-step-body">
+                <p>Select from our growing catalog of ready-to-sell products and customize them to match your brand. Add your logo, designs, packaging, or creative direction so every item feels native to your business and audience.</p>
+              </div>
+            </article>
+            <article class="how-step" role="listitem" data-how-step="1">
+              <button class="how-step-header" type="button" aria-expanded="false">
+                <span class="how-step-title">Connect your storefront</span>
+                <span class="how-step-icon" aria-hidden="true"></span>
+              </button>
+              <div class="how-step-body">
+                <p>Sell through your existing storefront or launch a new one on platforms like Shopify, TikTok Shop, and more. Fento syncs your selected products, making it easy to start selling without managing inventory or a full tech stack.</p>
+              </div>
+            </article>
+            <article class="how-step" role="listitem" data-how-step="2">
+              <button class="how-step-header" type="button" aria-expanded="false">
+                <span class="how-step-title">Sell without inventory risk</span>
+                <span class="how-step-icon" aria-hidden="true"></span>
+              </button>
+              <div class="how-step-body">
+                <p>Most products are fulfilled on a made-to-order basis, so you never need to purchase bulk inventory or worry about stock sitting unsold. As orders come in, production and fulfillment begin automatically.</p>
+              </div>
+            </article>
+            <article class="how-step" role="listitem" data-how-step="3">
+              <button class="how-step-header" type="button" aria-expanded="false">
+                <span class="how-step-title">Fento handles fulfillment and payouts</span>
+                <span class="how-step-icon" aria-hidden="true"></span>
+              </button>
+              <div class="how-step-body">
+                <p>Once your customers place orders, Fento manages the backend—from order tracking and packing to global shipping and delivery. We process the transaction, deduct product cost and platform fees, then remit the remaining earnings to you—giving you a simple, hands-off operating model.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="how-visual reveal-on-scroll" aria-live="polite">
+          <div class="how-flip-stage">
+            <div class="how-flip-card" data-how-card>
+              <div class="how-flip-face how-flip-front">
+                <img src="assets/images/how-it-works/step-1-products.jpg" alt="Custom products selected for a brand launch" onerror="this.closest('.how-flip-face').classList.add('is-missing'); this.hidden=true;">
+              </div>
+              <div class="how-flip-face how-flip-back">
+                <img src="assets/images/how-it-works/step-2-storefront.jpg" alt="Connected ecommerce storefront for selling products" onerror="this.closest('.how-flip-face').classList.add('is-missing'); this.hidden=true;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-universe-scroll" id="product-universe-scroll" aria-label="Fento Mystery Box scroll animation" data-product-universe>
+      <div class="product-universe-sticky">
+        <div class="product-universe-layout">
+          <div class="product-universe-visual" aria-label="Fento Mystery Box scroll animation">
+            <div class="mystery-video-shell">
+              <video class="mystery-video" data-mystery-video muted playsinline preload="auto">
+                <source src="assets/videos/fento-mystery-box-scroll.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="scroll-cards" aria-live="polite">
+              <article class="scroll-card scroll-card-one" data-scroll-card="1">
+                <p>Choose from a growing catalog of 5500+ pre-sourced products ready for customization and launch—without starting from scratch.</p>
+              </article>
+              <article class="scroll-card scroll-card-two" data-scroll-card="2">
+                <p>Access one of the broadest product selections available, spanning fashion, lifestyle accessories, beauty and personal care, home goods, and other fast-moving trending categories.</p>
+              </article>
+              <article class="scroll-card scroll-card-three" data-scroll-card="3">
+                <p>If you don’t see the exact product you want, send us a request. Our network can help source or produce custom products tailored to your brand.</p>
+                <a class="button button-soft scroll-card-button interactive-lift" href="product.html">Explore all products</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-showcase-section" id="section4" aria-labelledby="section4-title">
+      <h2 class="sr-only" id="section4-title">Fento operating advantages</h2>
+      <div class="section-inner feature-showcase-inner">
+        <div class="feature-card-grid">
+          <article class="feature-media-card feature-media-card-large">
+            <div class="feature-media-frame">
+              <img src="assets/images/section4-scroll-stack/global-fulfillment.jpg" alt="Global fulfillment operations for Fento merchants" onerror="this.closest('.feature-media-frame').classList.add('is-missing'); this.hidden=true;">
+              <span class="feature-card-fallback">Fento</span>
+            </div>
+            <div class="feature-card-copy">
+              <h3>Fully managed global fulfillment</h3>
+              <p>When an order comes in, we handle the entire journey—from production floor to customer doorstep. We coordinate manufacturing, packing, shipping, and delivery so you can sell globally without managing backend logistics.</p>
+            </div>
+          </article>
+
+          <article class="feature-media-card">
+            <div class="feature-media-frame">
+              <img src="assets/images/section4-scroll-stack/no-inventory-moq.jpg" alt="Made-to-order products without bulk inventory requirements" onerror="this.closest('.feature-media-frame').classList.add('is-missing'); this.hidden=true;">
+              <span class="feature-card-fallback">Fento</span>
+            </div>
+            <div class="feature-card-copy">
+              <h3>No inventory or MOQ barriers</h3>
+              <p>Every product can start at an MOQ of 1, allowing you to sell made-to-order without paying upfront for bulk inventory or warehouse storage. Launch with zero inventory risk, scale only when demand arrives, and never miss an order.</p>
+            </div>
+          </article>
+
+          <article class="feature-media-card">
+            <div class="feature-media-frame">
+              <img src="assets/images/section4-scroll-stack/transparent-pricing.jpg" alt="Transparent pricing for stronger product margins" onerror="this.closest('.feature-media-frame').classList.add('is-missing'); this.hidden=true;">
+              <span class="feature-card-fallback">Fento</span>
+            </div>
+            <div class="feature-card-copy">
+              <h3>Better margins with transparent pricing</h3>
+              <p>We give you access to highly competitive unit pricing through our global network of production partners and owned facilities. We keep pricing transparent with no hidden fees or charges for every small upgrade, so you can have the best margins. We're giving you everything we've got because we know you're giving it your all too.</p>
+            </div>
+          </article>
+
+          <article class="feature-media-card">
+            <div class="feature-media-frame">
+              <img src="assets/images/section4-scroll-stack/market-ready-products.jpg" alt="Market-ready products selected for real customer demand" onerror="this.closest('.feature-media-frame').classList.add('is-missing'); this.hidden=true;">
+              <span class="feature-card-fallback">Fento</span>
+            </div>
+            <div class="feature-card-copy">
+              <h3>Products people actually want</h3>
+              <p>We go beyond basic merch. Fento offers a constantly evolving catalog of curated, market-ready products supported by AI trend insights—helping merchants choose products with real demand and stronger sales potential.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-logo-marquee" aria-label="Brands and platforms supported by Fento">
+      <div class="logo-marquee-track" aria-hidden="true">
+        <div class="logo-marquee-item" data-logo="Beautylish">
+          <img src="assets/images/logo-marquee/beautylish.png" alt="Beautylish logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Bilibili">
+          <img src="assets/images/logo-marquee/bilibili.png" alt="Bilibili logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Yum">
+          <img src="assets/images/logo-marquee/yum.png" alt="Yum logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Riot">
+          <img src="assets/images/logo-marquee/riot.png" alt="Riot logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Trip">
+          <img src="assets/images/logo-marquee/trip.png" alt="Trip logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Uber">
+          <img src="assets/images/logo-marquee/uber.png" alt="Uber logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="YouTube">
+          <img src="assets/images/logo-marquee/youtube.png" alt="YouTube logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="NBA">
+          <img src="assets/images/logo-marquee/nba.png" alt="NBA logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Harvard">
+          <img src="assets/images/logo-marquee/harvard.png" alt="Harvard logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="TikTok">
+          <img src="assets/images/logo-marquee/tiktok.png" alt="TikTok logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Beautylish">
+          <img src="assets/images/logo-marquee/beautylish.png" alt="Beautylish logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Bilibili">
+          <img src="assets/images/logo-marquee/bilibili.png" alt="Bilibili logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Yum">
+          <img src="assets/images/logo-marquee/yum.png" alt="Yum logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Riot">
+          <img src="assets/images/logo-marquee/riot.png" alt="Riot logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Trip">
+          <img src="assets/images/logo-marquee/trip.png" alt="Trip logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Uber">
+          <img src="assets/images/logo-marquee/uber.png" alt="Uber logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="YouTube">
+          <img src="assets/images/logo-marquee/youtube.png" alt="YouTube logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="NBA">
+          <img src="assets/images/logo-marquee/nba.png" alt="NBA logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="Harvard">
+          <img src="assets/images/logo-marquee/harvard.png" alt="Harvard logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+        <div class="logo-marquee-item" data-logo="TikTok">
+          <img src="assets/images/logo-marquee/tiktok.png" alt="TikTok logo" onerror="this.hidden=true; this.closest('.logo-marquee-item').classList.add('is-missing');">
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section faq-section" aria-labelledby="faq-title">
+      <div class="section-inner split-section">
+        <div class="section-heading sticky-heading reveal-on-scroll">
+          <h2 id="faq-title">FAQ</h2>
+        </div>
+        <div class="faq-list" data-accordion>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">How does Fento work?</button>
+            <div class="faq-answer"><p>You choose products from Fento’s catalog, customize them for your brand, and sell them through your storefront or sales channels. When customers place orders, Fento handles production, packing, shipping, and fulfillment on your behalf.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">How do I make money with Fento?</button>
+            <div class="faq-answer"><p>You set your selling price to customers. Fento deducts the product cost, shipping (if applicable), and platform fees, then pays you the remaining profit margin.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">Are there monthly subscription fees?</button>
+            <div class="faq-answer"><p>No. Fento is designed to be merchant-friendly with transparent pricing. Our model is primarily based on transaction activity rather than charging expensive monthly software subscriptions.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">Do I need to buy inventory upfront?</button>
+            <div class="faq-answer"><p>No. All products on Fento can be sold with an MOQ of 1 on a made-to-order basis, meaning you do not need to purchase inventory in advance or maintain a warehousing service.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">Where do orders ship from?</button>
+            <div class="faq-answer"><p>Orders are fulfilled through Fento’s vast network of production and logistics partners, primarily in Asia, and shipped directly to your customers worldwide.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">What kinds of products does Fento offer?</button>
+            <div class="faq-answer"><p>Fento offers an ever-expanding catalog of curated products beyond standard merch. This includes apparel, lifestyle items, accessories, trending consumer goods, niche products, and other market-ready categories selected for sales potential.</p></div>
+          </article>
+          <article class="faq-item reveal-on-scroll">
+            <button class="faq-question interactive-lift" type="button">Can I request products not currently in the catalog?</button>
+            <div class="faq-answer"><p>Yes. If you need specific products, custom packaging, or specialized sourcing, you can contact Fento directly. We may be able to source or develop products based on your needs (and even add them to our product catalog)!</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div class="footer-brand-block">
+        <a class="footer-brand interactive-lift" href="index.html">
+          <img src="assets/logo/fento-logo.png" alt="Fento" onerror="this.onerror=null;this.src='assets/logo/fento-logo.svg';">
+        </a>
+        <p>Proudly built in New York.</p>
+      </div>
+      <div class="footer-contact">
+        <p>Need help?</p>
+        <a href="mailto:info@fentolabs.com">info@fentolabs.com</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <p>Links</p>
+        <a href="features.html">Features</a>
+        <a href="product.html">Products</a>
+        <button class="footer-modal-link" type="button" data-community-modal>Community</button>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Start for free</a>
+      </nav>
+    </div>
+    <div class="section-inner footer-bottom">
+      <p class="copyright">© 2026 Fento LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
